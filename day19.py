@@ -1,4 +1,4 @@
-import os
+import os, sys
 from datetime import datetime
 
 def add_date_prefix(folder="./Documents/demo"):
@@ -19,4 +19,5 @@ def add_date_prefix(folder="./Documents/demo"):
         print(f"已重命名: {f} -> {new_name}")
 
 if __name__ == "__main__":
-    add_date_prefix()
+    target = sys.argv[1] if len(sys.argv) > 1 else "./Documents/demo"
+    add_date_prefix(target)
